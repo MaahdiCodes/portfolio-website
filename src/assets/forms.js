@@ -14,9 +14,11 @@
  *   data-status="id"         element for messages (default: [data-mh-status] inside the form)
  *   data-ok-class / data-err-class   classes put on that element (default ok / error)
  *   data-msg-ok, data-msg-error, data-busy   custom texts
+ *   data-timeout="ms"        abort request after ms (default: 15000, 0 = no timeout)
  *
  * Events, for pages that need to add data or react afterwards:
  *   mh:collect  detail.data is the payload; listeners may add fields before it's sent
+ *   mh:sending  fired right after the request starts
  *   mh:done     detail.ok (true/false) and detail.data, fired after the request ends
  */
 (function () {
@@ -99,12 +101,20 @@
 
       setBusy(true);
       say('', '');
-      fetch(ENDPOINT, {
+      var timeoutAttr = form.getAttribute('data-timeout');
+      var timeoutMs = timeoutAttr === null ? 15000 : parseInt(timeoutAttr, 10);
+      var ctrl = (timeoutMs > 0 && typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+      var fetchOpts = {
         method: 'POST',
         // text/plain keeps this a "simple" request (no CORS preflight), which Apps Script requires.
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(detail.data)
-      }).then(function (res) {
+      };
+      if (ctrl) fetchOpts.signal = ctrl.signal;
+      var req = fetch(ENDPOINT, fetchOpts);
+      emit(form, 'mh:sending', { data: detail.data });
+      req.then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       }).then(function (res) {
@@ -114,8 +124,11 @@
         emit(form, 'mh:done', { ok: true, data: detail.data });
       }).catch(function (err) {
         say('error', err && err.message === 'email' ? 'Please enter a valid email address.' : errText);
-        emit(form, 'mh:done', { ok: false, data: detail.data });
-      }).then(function () { setBusy(false); });
+        emit(form, 'mh:done', { ok: false, data: detail.data, timedOut: !!(err && err.name === 'AbortError') });
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+        setBusy(false);
+      });
     });
   }
 

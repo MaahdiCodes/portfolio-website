@@ -117,10 +117,17 @@
      Lessons must be unlocked before we can show completion UI.
   ══════════════════════════════════════════ */
   else {
-    var user = getUser();
-    if (!user.name || !user.email) return; /* lessons are still locked; nothing to enhance */
+    var setupCalled = false;
+    function initIndex() {
+      if (setupCalled) return;
+      var user = getUser();
+      if (!user.name || !user.email) return; /* lessons are still locked; nothing to enhance */
+      setupCalled = true;
+      setupIndexProgress();
+    }
 
-    setupIndexProgress();
+    initIndex();
+    window.addEventListener('mh:course-unlocked', initIndex);
 
     function setupIndexProgress() {
       /* replace each lesson-icon span with a clickable toggle button */

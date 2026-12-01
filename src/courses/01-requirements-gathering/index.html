@@ -382,6 +382,21 @@ function handleRoleChange(select) {
 (function () {
   const form = document.getElementById('enrol-form');
   let enrolled = null;
+  let unlocked = false;
+  let unlockTimer = null;
+
+  function unlock() {
+    if (!enrolled || unlocked) return;
+    unlocked = true;
+    clearTimeout(unlockTimer);
+    const user = Object.assign({ unlockedAt: new Date().toISOString() }, enrolled);
+    localStorage.setItem(LS_KEY, JSON.stringify(user));
+    closeModal();
+    unlockUI(user.name);
+    handleRoleChange(document.getElementById('f-role'));
+    window.dispatchEvent(new CustomEvent('mh:course-unlocked'));
+  }
+
   form.addEventListener('mh:collect', function (e) {
     clearError();
     const roleSelect = document.getElementById('f-role').value;
@@ -389,20 +404,20 @@ function handleRoleChange(select) {
     const profession = roleSelect === 'Other' ? ('Other: ' + roleOther) : roleSelect;
     e.detail.data.details = 'Course 01 (Requirements gathering). Role: ' + profession;
     enrolled = { name: e.detail.data.name, email: e.detail.data.email, profession: profession };
+    unlocked = false;
   });
-  form.addEventListener('mh:done', function (e) {
-    if (!enrolled) return;
-    const user = Object.assign({ unlockedAt: new Date().toISOString() }, enrolled);
-    function unlock() {
-      localStorage.setItem(LS_KEY, JSON.stringify(user));
-      closeModal();
-      unlockUI(user.name);
-      handleRoleChange(document.getElementById('f-role'));
-    }
-    if (e.detail.ok) { unlock(); return; }
-    // Saving failed: say so, but don't lock the learner out of a free course.
-    showError("Couldn't save your details, but the course is unlocked. Email mhasanju46@gmail.com if you'd like updates.");
-    setTimeout(unlock, 2500);
+
+  // Never leave a learner stuck on "Saving…": if Apps Script takes >1.5s,
+  // unlock the course immediately while the POST finishes in the background.
+  form.addEventListener('mh:sending', function () {
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(unlock, 1500);
+  });
+
+  form.addEventListener('mh:done', function () {
+    clearTimeout(unlockTimer);
+    if (!unlocked) unlock();
+    else clearError();
   });
 })();
 

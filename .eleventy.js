@@ -26,6 +26,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/lab/_toc.js");
   eleventyConfig.addPassthroughCopy("src/courses/01-requirements-gathering/_progress.js");
   eleventyConfig.addPassthroughCopy("src/courses/_styles.css");
+  eleventyConfig.addPassthroughCopy("src/courses/_lessons.css");
   // Shared runtime + styles + pure calculation modules for the interactive tools.
   eleventyConfig.addPassthroughCopy("src/tools/_tools.css");
   eleventyConfig.addPassthroughCopy("src/tools/_tools.js");

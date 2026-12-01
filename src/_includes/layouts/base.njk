@@ -66,10 +66,13 @@
   })();
 </script>
 {%- if stylesheetHref != false %}
-<link rel="stylesheet" href="{{ stylesheetHref or '/lab/_styles.css' }}">
+<link rel="stylesheet" href="{{ stylesheetHref or '/lab/_styles.css' }}?v={{ site.assetVersion }}">
+{%- endif %}
+{%- if lessonsCss %}
+<link rel="stylesheet" href="/courses/_lessons.css?v={{ site.assetVersion }}">
 {%- endif %}
 {%- if toolsCss %}
-<link rel="stylesheet" href="/tools/_tools.css">
+<link rel="stylesheet" href="/tools/_tools.css?v={{ site.assetVersion }}">
 {%- endif %}
 {%- if extraStyles %}
 <style>
@@ -97,11 +100,11 @@
 {{ content | safe }}
 
 {%- if not bareBody %}
-<script src="/lab/_utils.js" defer></script>
-<script src="/lab/_toc.js" defer></script>
+<script src="/lab/_utils.js?v={{ site.assetVersion }}" defer></script>
+<script src="/lab/_toc.js?v={{ site.assetVersion }}" defer></script>
 {%- endif %}
-<script src="/assets/forms.js" data-endpoint="{{ site.formsEndpoint }}" defer></script>
-<script src="/whatsapp.js" defer></script>
-<script src="/scroll-top.js" defer></script>
+<script src="/assets/forms.js?v={{ site.assetVersion }}" data-endpoint="{{ site.formsEndpoint }}" defer></script>
+<script src="/whatsapp.js?v={{ site.assetVersion }}" defer></script>
+<script src="/scroll-top.js?v={{ site.assetVersion }}" defer></script>
 </body>
 </html>

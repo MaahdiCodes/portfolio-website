@@ -46,17 +46,18 @@ extraStyles: |
   /* Page-specific overrides */
     .course-layout{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start;padding:56px 0 96px}
     .course-sidebar{position:sticky;top:96px}
-    .sidebar-card{border:1px solid var(--border);border-radius:16px;padding:28px;background:linear-gradient(180deg,rgba(21,24,29,0.7),rgba(14,16,19,0.7));backdrop-filter:blur(8px)}
-    .sidebar-card .s-title{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);margin:0 0 16px}
-    .sidebar-stat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .sidebar-card{border:1px solid var(--border);border-radius:16px;padding:28px;background:var(--card-grad);box-shadow:var(--card-shadow);backdrop-filter:blur(8px);position:relative;overflow:hidden}
+    .sidebar-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+    .sidebar-card .s-title{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);margin:0 0 16px;font-weight:500}
+    .sidebar-stat{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
     .sidebar-stat:last-of-type{border-bottom:none}
     .sidebar-stat .s-label{color:var(--text-3)}
     .sidebar-stat .s-val{color:var(--text);font-weight:500}
-    .sidebar-unlock{width:100%;padding:14px;border-radius:10px;background:var(--accent);color:#04140B;font-family:var(--sans);font-weight:500;font-size:15px;border:none;cursor:pointer;transition:opacity .18s,transform .12s;margin-top:20px;letter-spacing:-0.01em}
-    .sidebar-unlock:hover{opacity:0.88;transform:translateY(-1px)}
+    .sidebar-unlock{width:100%;padding:14px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-family:var(--sans);font-weight:600;font-size:15px;border:none;cursor:pointer;transition:opacity .18s,transform .12s,box-shadow .18s;margin-top:20px;letter-spacing:-0.01em;box-shadow:0 4px 16px var(--accent-glow)}
+    .sidebar-unlock:hover{opacity:0.92;transform:translateY(-1px)}
     .sidebar-note{font-family:var(--mono);font-size:10.5px;color:var(--text-3);text-align:center;margin-top:12px;letter-spacing:0.03em}
-    .sidebar-enrolled{display:none;padding:14px;border-radius:10px;border:1px solid oklch(0.80 0.17 155 / 0.4);background:oklch(0.80 0.17 155 / 0.07);font-size:14px;color:var(--text-2);margin-top:20px;text-align:center;line-height:1.5}
-    .sidebar-enrolled strong{color:var(--text);display:block;margin-bottom:4px}
+    .sidebar-enrolled{display:none;padding:16px;border-radius:12px;border:1px solid color-mix(in oklch, var(--accent) 40%, transparent);background:var(--accent-dim);font-size:14px;color:var(--text-2);margin-top:20px;text-align:center;line-height:1.5}
+    .sidebar-enrolled strong{color:var(--text);display:block;margin-bottom:4px;font-weight:600}
     @media(max-width:960px){
       .course-layout{grid-template-columns:1fr;gap:0}
       .course-sidebar{position:static;margin-top:40px}
@@ -136,59 +137,59 @@ extraStyles: |
         </div>
 
         <ul class="lesson-list" id="lesson-list">
-          <li class="lesson-item locked" id="li-01">
+          <li class="lesson-item locked" id="li-01" onclick="openModal()">
             <span class="lesson-num">01</span>
             <span class="lesson-title">Foundations — What Business Analysts Actually Do</span>
             <span class="lesson-dur">15 min</span>
-            <span class="lesson-icon" id="ico-01">🔒</span>
+            <span class="lesson-icon" id="ico-01"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-02">
+          <li class="lesson-item locked" id="li-02" onclick="openModal()">
             <span class="lesson-num">02</span>
             <span class="lesson-title">Stakeholder Mapping &amp; Power Dynamics</span>
             <span class="lesson-dur">17 min</span>
-            <span class="lesson-icon" id="ico-02">🔒</span>
+            <span class="lesson-icon" id="ico-02"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-03">
+          <li class="lesson-item locked" id="li-03" onclick="openModal()">
             <span class="lesson-num">03</span>
             <span class="lesson-title">Running Discovery Workshops</span>
             <span class="lesson-dur">18 min</span>
-            <span class="lesson-icon" id="ico-03">🔒</span>
+            <span class="lesson-icon" id="ico-03"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-04">
+          <li class="lesson-item locked" id="li-04" onclick="openModal()">
             <span class="lesson-num">04</span>
             <span class="lesson-title">Elicitation Techniques Deep Dive</span>
             <span class="lesson-dur">17 min</span>
-            <span class="lesson-icon" id="ico-04">🔒</span>
+            <span class="lesson-icon" id="ico-04"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-05">
+          <li class="lesson-item locked" id="li-05" onclick="openModal()">
             <span class="lesson-num">05</span>
             <span class="lesson-title">Writing User Stories That Survive UAT</span>
             <span class="lesson-dur">17 min</span>
-            <span class="lesson-icon" id="ico-05">🔒</span>
+            <span class="lesson-icon" id="ico-05"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-06">
+          <li class="lesson-item locked" id="li-06" onclick="openModal()">
             <span class="lesson-num">06</span>
             <span class="lesson-title">Translating Ambiguity into Technical Specs</span>
             <span class="lesson-dur">16 min</span>
-            <span class="lesson-icon" id="ico-06">🔒</span>
+            <span class="lesson-icon" id="ico-06"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-07">
+          <li class="lesson-item locked" id="li-07" onclick="openModal()">
             <span class="lesson-num">07</span>
             <span class="lesson-title">Managing Conflicting Requirements &amp; Change</span>
             <span class="lesson-dur">15 min</span>
-            <span class="lesson-icon" id="ico-07">🔒</span>
+            <span class="lesson-icon" id="ico-07"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-08">
+          <li class="lesson-item locked" id="li-08" onclick="openModal()">
             <span class="lesson-num">08</span>
             <span class="lesson-title">UAT Planning &amp; Getting Sign-off</span>
             <span class="lesson-dur">17 min</span>
-            <span class="lesson-icon" id="ico-08">🔒</span>
+            <span class="lesson-icon" id="ico-08"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
-          <li class="lesson-item locked" id="li-09">
+          <li class="lesson-item locked" id="li-09" onclick="openModal()">
             <span class="lesson-num">09</span>
             <span class="lesson-title">BA Toolkit, Templates &amp; Career in Bangladesh</span>
             <span class="lesson-dur">15 min</span>
-            <span class="lesson-icon" id="ico-09">🔒</span>
+            <span class="lesson-icon" id="ico-09"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.4"></rect><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
           </li>
         </ul>
       </div>

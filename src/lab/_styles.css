@@ -358,16 +358,16 @@ html[data-theme="light"]{
   --bg-1:#EEF1F5;
   --surface:#FFFFFF;
   --elev:#EDF0F4;
-  --border:#E2E8F0;
+  --border:#DCE4EE;
   --border-2:#CBD5E0;
   --hair:rgba(0,0,0,0.05);
-  --text:#1A2B3C;
-  --text-2:#4A5568;
-  --text-3:#718096;
+  --text:#0F172A;
+  --text-2:#334155;
+  --text-3:#526277;
   /* Deeper teal for contrast on light backgrounds (WCAG AA) */
-  --accent: #009B8E;
-  --accent-dim: color-mix(in oklch, #009B8E 10%, transparent);
-  --accent-glow: color-mix(in oklch, #009B8E 20%, transparent);
+  --accent: #008F82;
+  --accent-dim: color-mix(in oklch, #008F82 10%, transparent);
+  --accent-glow: color-mix(in oklch, #008F82 22%, transparent);
 }
 html[data-theme="light"] ::selection{background:var(--accent-glow);color:var(--text)}
 html[data-theme="light"] body{
